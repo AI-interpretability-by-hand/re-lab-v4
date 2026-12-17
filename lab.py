@@ -4,18 +4,13 @@ import json
 import numpy as np
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def v4():
     """Replay both routes against both expert vectors, then add the shared branch."""
     def route(logits, k=2):
         idx = np.argsort(-logits, kind="stable")[:k]
         w = np.zeros_like(logits, dtype=float)
         p = np.exp(logits[idx] - logits[idx].max())
-        # TODO route_weights · See README.md for the exercise.
-        w[idx] = todo("route_weights")
+        w[idx] = p / p.sum()
         return w
 
     G = np.stack([route(np.log(z)) for z in ([3, 2, 1], [1, 3, 2])])
